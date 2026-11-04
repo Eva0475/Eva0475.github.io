@@ -1,2 +1,2 @@
 # Portfolio-
-Eva Yuliana — HR Transformation and People Analytics Consultant
+Eva Yuliana — Senior HRBP & HR Transformation Leader · AI-Enabled HR
