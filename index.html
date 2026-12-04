@@ -239,7 +239,7 @@ section.room{padding:calc(var(--space-16)*1.5) 0;position:relative}
 /* reviews */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);margin-bottom:var(--space-10)}
 .quote{border-top:1px solid var(--brass);padding-top:var(--space-6)}
-.quote blockquote{margin:0 0 var(--space-4);font:italic 400 24px/34px var(--font-serif)}
+.quote blockquote{margin:0 0 var(--space-4);font:italic 400 19px/29px var(--font-serif);text-align:left;hyphens:none}
 .empty{border:1px dashed var(--border-control);border-radius:var(--radius-md);padding:var(--space-10);text-align:center;color:var(--ink-muted);margin-bottom:var(--space-10);display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}
 .empty .lotus{width:44px;height:44px;opacity:.85}
 
@@ -649,7 +649,7 @@ dialog::backdrop{background:rgba(30,28,26,.7)}
   <div class="wrap">
     <div class="room-head reveal">
       <div class="where label"><span data-i18n="room.pond">Lotus pond</span>&nbsp;·&nbsp;<span data-i18n="rev.tag">Reviews</span></div>
-      <h2 class="title" data-i18n-html="rev.h2">What Clients<br>Are Saying</h2>
+      <h2 class="title" data-i18n-html="rev.h2">What Colleagues<br>Say</h2>
     </div>
     <div id="quotes"></div>
     <div class="card reveal" style="max-width:860px">
@@ -1056,7 +1056,7 @@ en:{
   'book.form':'Schedule a session','f.name':'Your Name','f.email':'Your Email','f.date':'Preferred Date','f.time':'Preferred Time (WIB)','f.type':'Session Type','f.context':'Brief Context',
   'ph.full':'Full name','ph.email':'email@example.com','ph.context':'What do you want to solve or discuss?',
   'book.btn':'Open in Google Calendar →','book.ok':'Google Calendar opened','book.oksub':'Complete the event in the new tab, then send Eva an invite at','book.again':'Book another session','book.err':'Please enter your name and preferred date.',
-  'rev.tag':'Reviews','rev.h2':'What Clients<br>Are Saying','rev.empty':'Client reviews will appear here once they have been shared and approved.',
+  'rev.tag':'Reviews','rev.h2':'What Colleagues<br>Say','rev.empty':'Client reviews will appear here once they have been shared and approved.',
   'rev.form':'Leave a review','rev.subject':'Engagement','rev.date':'Date','rev.remarks':'Your remarks','ph.subject':'e.g. HR Strategy Review','ph.remarks':'Share your experience working with Eva…',
   'rev.btn':'Send review','rev.note':'Your review opens as an email to Eva. She reads each one before it appears here.','rev.err':'Please fill in all fields.','rev.ok':'Your email app should now be open with the review ready to send.',
   'contact.tag':'Connect','contact.h2':"Let's Build<br>Something That Works",
@@ -1121,7 +1121,7 @@ id:{
   'book.form':'Jadwalkan sesi','f.name':'Nama Anda','f.email':'Email Anda','f.date':'Tanggal Pilihan','f.time':'Waktu Pilihan (WIB)','f.type':'Jenis Sesi','f.context':'Konteks Singkat',
   'ph.full':'Nama lengkap','ph.email':'email@contoh.com','ph.context':'Apa yang ingin Anda selesaikan atau diskusikan?',
   'book.btn':'Buka di Google Calendar →','book.ok':'Google Calendar telah dibuka','book.oksub':'Lengkapi acara di tab baru, lalu kirim undangan ke Eva di','book.again':'Pesan sesi lain','book.err':'Mohon isi nama dan tanggal pilihan Anda.',
-  'rev.tag':'Ulasan','rev.h2':'Kata<br>Klien','rev.empty':'Ulasan klien akan tampil di sini setelah dikirim dan disetujui.',
+  'rev.tag':'Ulasan','rev.h2':'Kata<br>Rekan Kerja','rev.empty':'Ulasan klien akan tampil di sini setelah dikirim dan disetujui.',
   'rev.form':'Tulis ulasan','rev.subject':'Proyek / Layanan','rev.date':'Tanggal','rev.remarks':'Ulasan Anda','ph.subject':'mis. Tinjauan Strategi HR','ph.remarks':'Ceritakan pengalaman Anda bekerja dengan Eva…',
   'rev.btn':'Kirim ulasan','rev.note':'Ulasan Anda akan terbuka sebagai email untuk Eva. Ia membaca setiap ulasan sebelum ditampilkan di sini.','rev.err':'Mohon lengkapi semua kolom.','rev.ok':'Aplikasi email Anda seharusnya sudah terbuka dengan ulasan yang siap dikirim.',
   'contact.tag':'Hubungi','contact.h2':'Mari Membangun<br>Sesuatu yang Efektif',
@@ -1186,7 +1186,7 @@ zh:{
   'book.form':'预约会议','f.name':'您的姓名','f.email':'您的邮箱','f.date':'期望日期','f.time':'期望时间（雅加达时间）','f.type':'会议类型','f.context':'简要背景',
   'ph.full':'全名','ph.email':'email@example.com','ph.context':'您想解决或讨论什么？',
   'book.btn':'在Google日历中打开 →','book.ok':'已打开Google日历','book.oksub':'请在新标签页中完成日程，然后发送邀请至','book.again':'预约其他会议','book.err':'请填写您的姓名和期望日期。',
-  'rev.tag':'客户评价','rev.h2':'客户<br>怎么说','rev.empty':'客户评价经提交并审核后将在此展示。',
+  'rev.tag':'客户评价','rev.h2':'同事<br>怎么说','rev.empty':'客户评价经提交并审核后将在此展示。',
   'rev.form':'留下评价','rev.subject':'合作项目','rev.date':'日期','rev.remarks':'您的评价','ph.subject':'例如：HR战略评估','ph.remarks':'分享您与Eva合作的体验……',
   'rev.btn':'发送评价','rev.note':'您的评价将以邮件形式发送给Eva，她会逐条阅读后再展示于此。','rev.err':'请填写所有字段。','rev.ok':'您的邮件应用应已打开，评价已准备好发送。',
   'contact.tag':'联系','contact.h2':'让我们共同<br>构建有效方案',
@@ -1219,7 +1219,14 @@ zh:{
 
 /* Approved client reviews. Add one object per review once the client has agreed it can be published:
    {name:'…', subject:'…', date:'2026-10-01', text:'…'} */
-const APPROVED_REVIEWS = [];
+const APPROVED_REVIEWS = [
+  {name:'Putri Rokhmawati', subject:'Software Quality Engineer · Speaker & Innovator in Inclusive Technology', date:'2024-10-23',
+   text:'From the very start, Bu Eva demonstrated an exceptional commitment to fostering an inclusive workplace. She was the driving force behind the initiative to hire people with disabilities and ensured that every step of the recruitment process was designed to accommodate our needs.'},
+  {name:'Martyn Terpilowski', subject:'Leader, location intelligence platform · managed Eva directly', date:'2023-06-17',
+   text:"She joined us at a challenging time […] as we lost some staff and started a restructuring process, but along with our CEO, things are now far more organized and with Eva's help we have institutionalized the company."},
+  {name:'Yedi Supriadi', subject:'Architect · BIM & Digital Construction Expert', date:'2022-02-26',
+   text:'Everyone who is recruited by Mrs. Eva is the right person in their respective position. Mrs. Eva has very brilliant judging skills as an HR.'}
+];
 if (APPROVED_REVIEWS.length) document.body.classList.remove('no-reviews');
 
 const AGENT_NAMES = ['HERMES','APOLLO','NEXUS','IRIS','FORTUNA','KRONOS'];
