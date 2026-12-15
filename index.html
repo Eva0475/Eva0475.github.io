@@ -150,8 +150,8 @@ strong{font-weight:600}
 .rooms-strip{display:none}
 /* intro drawer: tucked to the left, slides out when the paw comes near */
 .drawer{--gut:max(var(--space-10),calc((100vw - var(--wrap))/2 + var(--space-6)));position:absolute;left:0;top:92px;z-index:4;display:flex;align-items:flex-start;transform:translateX(calc(-1 * (440px + var(--gut))));transition:transform .7s var(--ease)}
-.drawer .intro{position:relative;left:auto;top:auto;width:calc(440px + var(--gut));max-width:none;border-radius:0 var(--radius-md) var(--radius-md) 0;padding-left:var(--gut);opacity:0;transition:opacity .5s var(--ease)}
-.drawer.open{transform:translateX(0)}
+.drawer .intro{position:relative;left:auto;top:auto;width:calc(440px + var(--gut));max-width:none;border-radius:var(--radius-md);padding-left:calc(var(--gut) - 12px);opacity:0;transition:opacity .5s var(--ease)}
+.drawer.open{transform:translateX(12px)}
 .drawer.open .intro{opacity:1}
 .drawer-tab{display:flex;flex-direction:column;align-items:center;gap:var(--space-4);margin-top:var(--space-6);background:var(--scrim);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ivory);border:0;border-left:1px solid var(--brass);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:var(--space-4) 12px;transition:opacity .5s var(--ease)}
 .drawer-tab .tab-name{writing-mode:vertical-rl;transform:rotate(180deg);font:500 22px/1 var(--font-serif);letter-spacing:.02em}
@@ -293,6 +293,20 @@ footer{background:var(--walnut);color:var(--ivory);padding:var(--space-16) 0 var
 .companion:hover .bubble,.companion:focus-visible .bubble{opacity:1;transform:none}
 .companion.breathing img{animation:breath 4.5s ease-in-out infinite}
 @keyframes breath{50%{transform:translateX(-50%) translateY(1.5px) scale(1.015)}}
+
+
+/* "Meet Eva" play link under the hero buttons + pop-up video player */
+.intro .play-link{display:inline-flex;align-items:center;gap:10px;margin-top:var(--space-4);padding:4px 0;background:none;border:0;color:var(--ivory);font:500 13px/18px var(--font-sans);letter-spacing:.04em;cursor:pointer;opacity:.88;transition:opacity .3s var(--ease),color .3s var(--ease)}
+.intro .play-link:hover{opacity:1;color:var(--brass)}
+.play-link .pl-ico{width:26px;height:26px;flex:none;border:1px solid var(--brass);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:background-color .3s var(--ease)}
+.play-link .pl-ico svg{width:9px;height:10px;margin-left:2px;fill:var(--brass);transition:fill .3s var(--ease)}
+.play-link:hover .pl-ico{background:var(--brass)}
+.play-link:hover .pl-ico svg{fill:var(--charcoal)}
+.video-dlg{background:transparent;color:var(--ivory);max-width:min(960px,calc(100vw - 32px));overflow:visible}
+.video-dlg .vd-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--radius-md);overflow:hidden}
+.video-dlg iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-dlg .vd-close{position:absolute;right:0;top:-46px;width:38px;height:38px;border-radius:50%;border:1px solid var(--brass);background:rgba(52,54,51,.85);color:var(--ivory);font:400 22px/1 var(--font-sans);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.video-dlg .vd-close:hover{background:var(--brass);color:var(--charcoal)}
 
 /* dialog */
 dialog{border:0;padding:0;border-radius:var(--radius-md);background:var(--ivory);color:var(--charcoal);max-width:min(880px,calc(100vw - 32px));width:100%;box-shadow:0 24px 60px rgba(30,28,26,.45)}
@@ -516,6 +530,7 @@ dialog::backdrop{background:rgba(30,28,26,.7)}
       <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Work With Me</a>
       <a href="#agents" class="btn btn-ghost" data-i18n="hero.cta2">My AI System →</a>
     </div>
+    <button type="button" class="play-link" id="videoBtn" aria-haspopup="dialog"><span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 9 10"><path d="M0 0l9 5-9 5z"/></svg></span><span data-i18n="hero.video">Meet Eva · 30 sec</span></button>
     <nav class="rooms-strip" aria-label="Rooms">
       <a href="#about" data-i18n="nav.profile">Profile</a><a href="#services" data-i18n="nav.services">Services</a><a href="#agents" data-i18n="nav.ai">AI System</a><a href="#book" data-i18n="nav.book">Book</a><a href="#reviews" data-i18n="nav.reviews">Reviews</a><a href="#contact" data-i18n="nav.connect">Connect</a>
     </nav>
@@ -747,6 +762,11 @@ dialog::backdrop{background:rgba(30,28,26,.7)}
   <svg viewBox="0 0 88 40" aria-hidden="true"><ellipse cx="44" cy="25" rx="43" ry="14" fill="#49372D"/><ellipse cx="44" cy="22" rx="37" ry="10" fill="#C9C2B5"/><ellipse cx="44" cy="21" rx="30" ry="6.5" fill="#F2EBDD"/><path d="M5 25c7 10 71 10 78 0" fill="none" stroke="#B49A70" stroke-width="1"/></svg>
   <span class="bubble" data-i18n="aslan.hello">Aslan · always close</span>
 </button>
+
+<dialog id="videoDlg" class="video-dlg" aria-label="Meet Eva">
+  <button type="button" class="vd-close" id="videoClose" aria-label="Close video">×</button>
+  <div class="vd-frame" id="videoFrame"></div>
+</dialog>
 
 <dialog id="aslanDlg" aria-labelledby="aslanTitle">
   <div class="dlg">
@@ -1060,7 +1080,7 @@ en:{
   'hero.role':'Senior HR Business Partner & HR Transformation Leader · AI-Enabled HR',
   'hero.desc':'20+ years trans\u00adform\u00ading orga\u00adni\u00adza\u00adtions through struc\u00adtured HR strat\u00adegy. I build systems, frame\u00adworks and high-lever\u00adage pro\u00adcesses that produce mea\u00adsur\u00adable out\u00adcomes — and bring the same care to cre\u00adative work.',
   'strap.what':'Senior HRBP & HR Transformation Leader · AI‑Enabled HR','strap.where':'20+ years across Indonesia, Australia, Singapore & Hong Kong','strap.cta':'Work with me →',
-  'hero.cta1':'Work With Me','hero.cta2':'My AI System →','hero.enter':'Enter the studio','hero.swipe':'Swipe to explore the studio',
+  'hero.cta1':'Work With Me','hero.cta2':'My AI System →','hero.video':'Meet Eva · 30 sec','hero.videoClose':'Close video','hero.enter':'Enter the studio','hero.swipe':'Swipe to explore the studio',
   'stat.exp.label':'Experience','stat.exp.sub':'Years HR Transformation',
   'stat.profile.label':'Countries','stat.profile.sub':'ID · AU · SG · HK',
   'stat.focus.label':'Focus','stat.focus.val':'Open','stat.focus.sub':'Roles in AU · NZ · Asia · UK · CA + remote advisory',
@@ -1125,7 +1145,7 @@ id:{
   'hero.role':'Senior HR Business Partner & Pemimpin Transformasi HR · HR Berbasis AI',
   'hero.desc':'20+ tahun men\u00adtran\u00ads\u00adfor\u00admasi orga\u00adni\u00adsasi melalui stra\u00adtegi HR yang ter\u00adstruk\u00adtur. Saya mem\u00adba\u00adngun sistem, kerangka kerja, dan proses leverage tinggi yang meng\u00adha\u00adsil\u00adkan hasil terukur — dan membawa kete\u00adli\u00adtian yang sama ke dalam karya kreatif.',
   'strap.what':'Senior HRBP & Pemimpin Transformasi HR · HR Berbasis AI','strap.where':'20+ tahun di Indonesia, Australia, Singapura & Hong Kong','strap.cta':'Kerja sama →',
-  'hero.cta1':'Kerja Sama','hero.cta2':'Sistem AI Saya →','hero.enter':'Masuki studio','hero.swipe':'Geser untuk menjelajahi studio',
+  'hero.cta1':'Kerja Sama','hero.cta2':'Sistem AI Saya →','hero.video':'Kenali Eva · 30 detik','hero.videoClose':'Tutup video','hero.enter':'Masuki studio','hero.swipe':'Geser untuk menjelajahi studio',
   'stat.exp.label':'Pengalaman','stat.exp.sub':'Tahun Transformasi HR',
   'stat.profile.label':'Negara','stat.profile.sub':'ID · AU · SG · HK',
   'stat.focus.label':'Fokus','stat.focus.val':'Terbuka','stat.focus.sub':'Peran di AU · NZ · Asia · UK · CA + advisory jarak jauh',
@@ -1190,7 +1210,7 @@ zh:{
   'hero.role':'资深HR业务伙伴（HRBP）与HR转型负责人 · AI赋能HR',
   'hero.desc':'20余年通过结构化HR战略转型组织。我构建能产生可量化成果的系统、框架和高效流程——并以同样的用心投入创意工作。',
   'strap.what':'资深HRBP与HR转型负责人 · AI赋能HR','strap.where':'20余年经验，覆盖印度尼西亚、澳大利亚、新加坡与香港','strap.cta':'与我合作 →',
-  'hero.cta1':'与我合作','hero.cta2':'我的AI系统 →','hero.enter':'走进工作室','hero.swipe':'滑动探索工作室',
+  'hero.cta1':'与我合作','hero.cta2':'我的AI系统 →','hero.video':'认识 Eva · 30 秒','hero.videoClose':'关闭视频','hero.enter':'走进工作室','hero.swipe':'滑动探索工作室',
   'stat.exp.label':'经验','stat.exp.sub':'年HR转型经验',
   'stat.profile.label':'国家/地区','stat.profile.sub':'ID · AU · SG · HK',
   'stat.focus.label':'专注领域','stat.focus.val':'开放','stat.focus.sub':'澳 · 新西兰 · 亚洲 · 英 · 加 全职岗位 + 远程顾问',
@@ -1441,6 +1461,26 @@ setInterval(() => {
 /* ───────── REVEAL ───────── */
 const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } }), {threshold:.08});
 $$('.reveal').forEach(el => ro.observe(el));
+
+
+/* ───────── MEET EVA VIDEO ───────── */
+{
+  const vd = $('#videoDlg'), frame = $('#videoFrame'), mBtn = $('#musicBtn');
+  let musicWasOn = false;
+  const open = () => {
+    musicWasOn = mBtn && mBtn.getAttribute('aria-pressed') === 'true';
+    if (musicWasOn) mBtn.click();
+    $('#videoClose').setAttribute('aria-label', t('hero.videoClose'));
+    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/kbF81pPhIjw?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Meet Eva" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    if (vd.showModal) vd.showModal(); else vd.setAttribute('open','');
+  };
+  const close = () => { if (vd.open) { if (vd.close) vd.close(); else { vd.removeAttribute('open'); cleanup(); } } };
+  const cleanup = () => { frame.innerHTML = ''; if (musicWasOn && mBtn && mBtn.getAttribute('aria-pressed') !== 'true') mBtn.click(); musicWasOn = false; };
+  $('#videoBtn').addEventListener('click', e => { e.stopPropagation(); open(); });
+  $('#videoClose').addEventListener('click', close);
+  vd.addEventListener('click', e => { if (e.target === vd) close(); });
+  vd.addEventListener('close', cleanup);
+}
 
 /* ───────── ASLAN ───────── */
 const dlg = $('#aslanDlg');
