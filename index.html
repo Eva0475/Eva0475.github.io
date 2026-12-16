@@ -239,6 +239,13 @@ section.room{padding:calc(var(--space-16)*1.5) 0;position:relative}
 .field textarea{min-height:110px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:#76746C}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+/* keep date/time boxes the same width as the other fields (iPhone Safari gives them a fixed native width) */
+.row2>*,.row3>*{min-width:0}
+.field input[type="date"],.field input[type="time"]{display:block;min-width:0;max-width:100%}
+@supports (-webkit-touch-callout:none){
+  .field input[type="date"],.field input[type="time"]{-webkit-appearance:none;appearance:none;text-align:left}
+}
+.field input[type="date"]::-webkit-date-and-time-value,.field input[type="time"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4)}
 .form-note{font-size:13px;line-height:20px;color:var(--ink-muted);margin-top:var(--space-4)}
 .status{font-size:14px;line-height:22px;color:#8A2E1F;min-height:22px;margin-top:var(--space-2)}
