@@ -146,6 +146,7 @@ strong{font-weight:600}
 .intro .role{font-size:14px;line-height:22px;color:var(--greige);margin:var(--space-2) 0 var(--space-4)}
 .intro p{color:var(--ivory);font-size:16px;line-height:26px}
 .intro .ctas{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-4)}
+.intro .ctas .btn{border-radius:var(--radius-md)}
 .intro p{margin-bottom:0}
 .rooms-strip{display:none}
 /* intro drawer: tucked to the left, slides out when the paw comes near */
@@ -1668,6 +1669,8 @@ function send(a, b, done){ pulses.push({a, b, u:0, dur: 1.15 + Math.random()*.4,
 let cycleTimer = null;
 function cycle(force){
   if (!visible || reduceMotion) return;
+  /* when an agent's card is open, the activity line under it only shows that agent's own work */
+  if (force == null && selected >= 0) force = selected + 1;
   const picks = force != null ? [force] : (() => { const a = 1 + Math.floor(Math.random()*6); let b = 1 + Math.floor(Math.random()*6); if (b === a) b = (b % 6) + 1; return Math.random() < .55 ? [a] : [a, b]; })();
   act(t('act.brief'));
   send('eva', 0, () => {
@@ -1678,7 +1681,8 @@ function cycle(force){
         const peer = Math.random() < .35 && picks.length === 1;
         const j = peer ? (i % 6) + 1 : null;
         const ret = () => { act(t('act.back').replace('{a}', NODES[peer ? j : i].name)); send(peer ? j : i, 0, () => { if (++back === picks.length){ act(t('act.report')); send(0, 'eva', () => { cycleTimer = setTimeout(cycle, 2600); }); } }); };
-        if (peer){ act(t('act.peer').replace('{a}', NODES[i].name).replace('{b}', NODES[j].name)); send(i, j, () => setTimeout(ret, 500)); }
+        const retPeer = () => { act(t('act.peer').replace('{a}', NODES[j].name).replace('{b}', NODES[i].name)); send(j, i, () => { act(t('act.back').replace('{a}', NODES[i].name)); send(i, 0, () => { if (++back === picks.length){ act(t('act.report')); send(0, 'eva', () => { cycleTimer = setTimeout(cycle, 2600); }); } }); }); };
+        if (peer){ act(t('act.peer').replace('{a}', NODES[i].name).replace('{b}', NODES[j].name)); send(i, j, () => setTimeout(retPeer, 500)); }
         else setTimeout(ret, 650);
       });
     }, k*450));
