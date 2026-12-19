@@ -145,7 +145,11 @@ strong{font-weight:600}
 .intro .label{color:var(--brass);min-height:16px;transition:opacity .6s var(--ease)}
 .intro .role{font-size:14px;line-height:22px;color:var(--greige);margin:var(--space-2) 0 var(--space-4)}
 .intro p{color:var(--ivory);font-size:16px;line-height:26px}
-.intro .ctas{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-4)}
+/* story order: Meet Eva, then portfolio + CV side by side, then Work With Me */
+.intro .ctas{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3,12px);margin-top:var(--space-3,12px)}
+.intro .ctas .btn{padding:8px 10px;letter-spacing:.08em;text-align:center}
+.intro .ctas .btn-primary{grid-column:1/-1}
+@media (max-width:480px){.intro .ctas .btn:not(.btn-primary){font-size:11px;letter-spacing:.03em;padding:8px 6px}}
 .intro .ctas .btn{border-radius:var(--radius-md)}
 .intro p{margin-bottom:0}
 .rooms-strip{display:none}
@@ -539,12 +543,12 @@ dialog::backdrop{background:rgba(30,28,26,.7)}
     <h1 class="display" style="margin-top:12px">Eva Yuliana</h1>
     <div class="role" data-i18n="hero.role">Senior HR Business Partner &amp; HR Transformation Leader · AI-Enabled HR</div>
     <p data-i18n="hero.desc">20+ years trans&shy;form&shy;ing orga&shy;ni&shy;za&shy;tions through struc&shy;tured HR strat&shy;egy.</p>
-    <div class="ctas">
-      <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Work With Me</a>
-      <a href="portfolio.html" class="btn btn-ghost" data-i18n="hero.cta2">View My Work →</a>
-      <a href="cv/Eva-Yuliana-CV.pdf" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="hero.cta3">Download CV (PDF)</a>
-    </div>
     <button type="button" class="play-link" id="videoBtn" aria-haspopup="dialog"><span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 9 10"><path d="M0 0l9 5-9 5z"/></svg></span><span data-i18n="hero.video">Meet Eva · 35 sec</span></button>
+    <div class="ctas">
+      <a href="portfolio.html" class="btn btn-ghost" data-i18n="hero.cta2">View My Work →</a>
+      <a href="cv/Eva-Yuliana-CV.pdf" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="hero.cta3">Download CV</a>
+      <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Work With Me</a>
+    </div>
     <nav class="rooms-strip" aria-label="Rooms">
       <a href="#about" data-i18n="nav.profile">Profile</a><a href="#services" data-i18n="nav.services">Services</a><a href="#agents" data-i18n="nav.ai">AI System</a><a href="#book" data-i18n="nav.book">Book</a><a href="#reviews" data-i18n="nav.reviews">Reviews</a><a href="#contact" data-i18n="nav.connect">Connect</a>
     </nav>
@@ -1096,7 +1100,7 @@ en:{
   'hero.role':'Senior HR Business Partner & HR Transformation Leader · AI-Enabled HR',
   'hero.desc':'20+ years trans\u00adform\u00ading orga\u00adni\u00adza\u00adtions through struc\u00adtured HR strat\u00adegy. I build systems, frame\u00adworks and high-lever\u00adage pro\u00adcesses that produce mea\u00adsur\u00adable out\u00adcomes — and bring the same care to cre\u00adative work.',
   'strap.what':'Senior HRBP & HR Transformation Leader · AI‑Enabled HR','strap.where':'20+ years across Indonesia, Australia, Singapore & Hong Kong','strap.cta':'Work with me →',
-  'hero.cta1':'Work With Me','hero.cta2':'View My Work →','hero.cta3':'Download CV (PDF)','sticky.cta':"Let's Work Together",'contact.cv.key':'CV','contact.cv.val':'Download my CV (PDF) →','hero.video':'Meet Eva · 35 sec','hero.videoClose':'Close video','hero.enter':'Enter the studio','hero.swipe':'Swipe to explore the studio',
+  'hero.cta1':'Work With Me','hero.cta2':'View My Work →','hero.cta3':'Download CV','sticky.cta':"Let's Work Together",'contact.cv.key':'CV','contact.cv.val':'Download my CV (PDF) →','hero.video':'Meet Eva · 35 sec','hero.videoClose':'Close video','hero.enter':'Enter the studio','hero.swipe':'Swipe to explore the studio',
   'stat.exp.label':'Experience','stat.exp.sub':'Years HR Transformation',
   'stat.profile.label':'Countries','stat.profile.sub':'ID · AU · SG · HK',
   'stat.focus.label':'Focus','stat.focus.val':'Open','stat.focus.sub':'Roles in AU · NZ · Asia · UK · CA + remote advisory',
@@ -1161,7 +1165,7 @@ id:{
   'hero.role':'Senior HR Business Partner & Pemimpin Transformasi HR · HR Berbasis AI',
   'hero.desc':'20+ tahun men\u00adtran\u00ads\u00adfor\u00admasi orga\u00adni\u00adsasi melalui stra\u00adtegi HR yang ter\u00adstruk\u00adtur. Saya mem\u00adba\u00adngun sistem, kerangka kerja, dan proses leverage tinggi yang meng\u00adha\u00adsil\u00adkan hasil terukur — dan membawa kete\u00adli\u00adtian yang sama ke dalam karya kreatif.',
   'strap.what':'Senior HRBP & Pemimpin Transformasi HR · HR Berbasis AI','strap.where':'20+ tahun di Indonesia, Australia, Singapura & Hong Kong','strap.cta':'Kerja sama →',
-  'hero.cta1':'Kerja Sama','hero.cta2':'Lihat Karya Saya →','hero.cta3':'Unduh CV (PDF)','sticky.cta':'Mari Bekerja Sama','contact.cv.key':'CV','contact.cv.val':'Unduh CV saya (PDF) →','hero.video':'Kenali Eva · 35 detik','hero.videoClose':'Tutup video','hero.enter':'Masuki studio','hero.swipe':'Geser untuk menjelajahi studio',
+  'hero.cta1':'Kerja Sama','hero.cta2':'Lihat Karya Saya →','hero.cta3':'Unduh CV','sticky.cta':'Mari Bekerja Sama','contact.cv.key':'CV','contact.cv.val':'Unduh CV saya (PDF) →','hero.video':'Kenali Eva · 35 detik','hero.videoClose':'Tutup video','hero.enter':'Masuki studio','hero.swipe':'Geser untuk menjelajahi studio',
   'stat.exp.label':'Pengalaman','stat.exp.sub':'Tahun Transformasi HR',
   'stat.profile.label':'Negara','stat.profile.sub':'ID · AU · SG · HK',
   'stat.focus.label':'Fokus','stat.focus.val':'Terbuka','stat.focus.sub':'Peran di AU · NZ · Asia · UK · CA + advisory jarak jauh',
@@ -1226,7 +1230,7 @@ zh:{
   'hero.role':'资深HR业务伙伴（HRBP）与HR转型负责人 · AI赋能HR',
   'hero.desc':'20余年通过结构化HR战略转型组织。我构建能产生可量化成果的系统、框架和高效流程——并以同样的用心投入创意工作。',
   'strap.what':'资深HRBP与HR转型负责人 · AI赋能HR','strap.where':'20余年经验，覆盖印度尼西亚、澳大利亚、新加坡与香港','strap.cta':'与我合作 →',
-  'hero.cta1':'与我合作','hero.cta2':'查看我的作品 →','hero.cta3':'下载简历 (PDF)','sticky.cta':'一起合作','contact.cv.key':'简历','contact.cv.val':'下载我的简历 (PDF) →','hero.video':'认识 Eva · 35 秒','hero.videoClose':'关闭视频','hero.enter':'走进工作室','hero.swipe':'滑动探索工作室',
+  'hero.cta1':'与我合作','hero.cta2':'查看我的作品 →','hero.cta3':'下载简历','sticky.cta':'一起合作','contact.cv.key':'简历','contact.cv.val':'下载我的简历 (PDF) →','hero.video':'认识 Eva · 35 秒','hero.videoClose':'关闭视频','hero.enter':'走进工作室','hero.swipe':'滑动探索工作室',
   'stat.exp.label':'经验','stat.exp.sub':'年HR转型经验',
   'stat.profile.label':'国家/地区','stat.profile.sub':'ID · AU · SG · HK',
   'stat.focus.label':'专注领域','stat.focus.val':'开放','stat.focus.sub':'澳 · 新西兰 · 亚洲 · 英 · 加 全职岗位 + 远程顾问',
