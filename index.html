@@ -227,7 +227,7 @@ section.room{padding:calc(var(--space-16)*1.5) 0;position:relative}
 .agent-face{flex:none;width:116px;height:116px;border-radius:50%;object-fit:cover;border:1px solid var(--brass);box-shadow:0 0 0 4px rgba(180,154,112,.16),0 10px 24px rgba(20,16,12,.4)}
 .agent-team{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin:var(--space-2) 0}
 .agent-team[hidden]{display:none}
-.agent-team figure{margin:0;display:flex;align-items:center;gap:10px;color:var(--ivory);font-size:14px;line-height:20px}
+.agent-team button{background:none;border:0;padding:4px 0;min-height:44px;font-family:inherit;display:flex;align-items:center;gap:10px;color:var(--ivory);font-size:14px;line-height:20px}
 .agent-team img{width:44px;height:44px;border-radius:50%;border:1px solid rgba(180,154,112,.6)}
 @media(max-width:400px){.agent-face{width:92px;height:92px}}
 .panel h3{color:var(--ivory);font-size:40px;line-height:46px}
@@ -239,6 +239,8 @@ section.room{padding:calc(var(--space-16)*1.5) 0;position:relative}
 .panel .activity{margin-top:auto;padding-top:var(--space-4);font-family:var(--font-mono);font-size:12px;line-height:18px;color:#A9BBAE;min-height:40px}
 .chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-6)}
 .chips button{font:500 12px/16px var(--font-sans);letter-spacing:.1em;color:var(--ivory);background:none;border:1px solid #5A5A55;border-radius:var(--radius-pill);padding:8px 14px;transition:border-color .3s,background-color .3s}
+.chips button.sub{border-style:dashed}
+.panel h3.long{font-size:28px;line-height:38px}
 .chips button:hover{border-color:var(--greige)}
 .chips button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--charcoal)}
 
@@ -658,8 +660,8 @@ dialog::backdrop{background:rgba(30,28,26,.7)}
         </div>
         <p id="pDesc"></p>
         <div class="agent-team" id="pTeam" hidden>
-          <figure><img src="img/agents/terpsichore.webp" alt="" width="44" height="44" loading="lazy"><figcaption>Terpsichore</figcaption></figure>
-          <figure><img src="img/agents/clio.webp" alt="" width="44" height="44" loading="lazy"><figcaption>Clio</figcaption></figure>
+          <button type="button" onclick="showSub('terpsichore',true)"><img src="img/agents/terpsichore.webp" alt="" width="44" height="44" loading="lazy">Terpsichore</button>
+          <button type="button" onclick="showSub('clio',true)"><img src="img/agents/clio.webp" alt="" width="44" height="44" loading="lazy">Clio</button>
         </div>
         <ul id="pTasks"></ul>
         <div class="activity" id="pAct"></div>
@@ -1617,13 +1619,13 @@ function moons(n,t,front,sel){
   const L=n.look;if(!L.moons)return;const rx=n.r*2.1,ry=rx*.5;
   if(!front){cx.strokeStyle=`rgba(242,235,221,${sel?.28:.14})`;cx.lineWidth=1;cx.beginPath();cx.ellipse(n.x,n.y,rx,ry,TILT,0,Math.PI*2);cx.stroke();}
   L.moons.forEach(m=>{const a=m.a+(reduceMotion?0:t/1000*m.sp),d=Math.sin(a);if((d>=0)!==front)return;
-    const ex=Math.cos(a)*rx,ey=Math.sin(a)*ry,mx=n.x+ex*Math.cos(TILT)-ey*Math.sin(TILT),my=n.y+ex*Math.sin(TILT)+ey*Math.cos(TILT),mr=Math.max(3.5,n.r*.26);
+    const ex=Math.cos(a)*rx,ey=Math.sin(a)*ry,mx=n.x+ex*Math.cos(TILT)-ey*Math.sin(TILT),my=n.y+ex*Math.sin(TILT)+ey*Math.cos(TILT),mr=Math.max(5,n.r*.3);
     const gl=cx.createRadialGradient(mx,my,mr*.8,mx,my,mr*2.2);gl.addColorStop(0,'rgba(242,235,221,.22)');gl.addColorStop(1,'rgba(242,235,221,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(mx,my,mr*2.2,0,Math.PI*2);cx.fill();
     const sg=cx.createRadialGradient(mx-mr*.4,my-mr*.45,mr*.1,mx,my,mr);sg.addColorStop(0,m.col[0]);sg.addColorStop(1,m.col[1]);cx.fillStyle=sg;cx.beginPath();cx.arc(mx,my,mr,0,Math.PI*2);cx.fill();
     const sh=cx.createRadialGradient(mx-mr*.4,my-mr*.45,mr*.2,mx+mr*.2,my+mr*.2,mr*1.2);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(6,8,10,.6)');cx.fillStyle=sh;cx.beginPath();cx.arc(mx,my,mr,0,Math.PI*2);cx.fill();
     m.x=mx;m.y=my;m.r=mr;
   });
-  if(front&&sel)L.moons.forEach(m=>{if(m.x==null)return;const dx=m.x-n.x,right=dx>=0;
+  if(front)L.moons.forEach(m=>{if(m.x==null)return;const on=subSel===m.name.toLowerCase();if(on){cx.strokeStyle='rgba(217,198,160,.95)';cx.lineWidth=1.2;cx.setLineDash([2,3]);cx.beginPath();cx.arc(m.x,m.y,m.r+4,0,Math.PI*2);cx.stroke();cx.setLineDash([]);}if(!sel&&W<500)return;const dx=m.x-n.x,right=dx>=0;
     cx.font='500 9px Inter,system-ui,sans-serif';cx.textBaseline='middle';cx.textAlign=right?'left':'right';cx.shadowColor='rgba(20,20,18,.9)';cx.shadowBlur=4;
     cx.fillStyle='rgba(227,210,173,.95)';cx.fillText(m.name.split('').join('\u200a'),m.x+(right?m.r+5:-m.r-5),m.y);cx.shadowBlur=0;cx.shadowColor='transparent';});
 }
@@ -1728,15 +1730,37 @@ function cycle(force){
 }
 function hit(e){
   const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  for (const m of LOOK.hermes.moons) if (m.x != null && Math.hypot(x - m.x, y - m.y) < Math.max(14, m.r + 9)) return m.name.toLowerCase();
   const order = [0,1,2,3,4,5,6].sort((a,b) => NODES[b].depth - NODES[a].depth);
   for (const i of order){ const n = NODES[i]; if (Math.hypot(x - n.x, y - n.y) < n.r + 12) return i; }
   return null;
 }
 cv.addEventListener('pointermove', e => { cv.classList.toggle('globe-hit', hit(e) != null); });
-cv.addEventListener('click', e => { const i = hit(e); if (i != null) showAgent(i - 1, true); });
+cv.addEventListener('click', e => { const i = hit(e); if (i != null) typeof i === 'string' ? showSub(i, true) : showAgent(i - 1, true); });
 
-function showAgent(idx, fromUser){
-  selected = idx;
+/* Hermes's two sub-agents have their own cards */
+const SUBS = {
+  terpsichore: {name:'TERPSICHORE', id:'NODE 01 · A',
+    en:{role:'Editing · works with Hermes', desc:"Edits Eva's videos and posts: cuts, subtitles, thumbnails and the final polish before anything goes out.", tasks:['Video cuts and subtitles','Thumbnails and visuals','Final read of every draft']},
+    id_:{role:'Penyuntingan · bersama Hermes', desc:'Menyunting video dan post Eva: potongan, subtitle, thumbnail, dan sentuhan akhir sebelum dipublikasikan.', tasks:['Potongan video dan subtitle','Thumbnail dan visual','Pemeriksaan akhir setiap draf']},
+    zh:{role:'编辑 · 协助Hermes', desc:'负责编辑Eva的视频与帖子：剪辑、字幕、缩略图，以及发布前的最后润色。', tasks:['视频剪辑与字幕','缩略图与视觉素材','每篇草稿的最终审读']}},
+  clio: {name:'CLIO', id:'NODE 01 · B',
+    en:{role:'Publishing · works with Hermes', desc:'Prepares finished posts for each channel and keeps the schedule. Nothing is published until Eva approves.', tasks:['Posts prepared for each channel','Publishing schedule',"Waits for Eva's approval"]},
+    id_:{role:'Publikasi · bersama Hermes', desc:'Menyiapkan post yang sudah jadi untuk setiap kanal dan menjaga jadwalnya. Tidak ada yang dipublikasikan sebelum Eva menyetujui.', tasks:['Post siap untuk setiap kanal','Jadwal publikasi','Menunggu persetujuan Eva']},
+    zh:{role:'发布 · 协助Hermes', desc:'为各渠道准备已完成的帖子并维护发布日程。未经Eva批准，不会发布任何内容。', tasks:['为各渠道准备帖子','发布日程','等待Eva批准']}}
+};
+let subSel = null;
+function showSub(key, fromUser){
+  const a = SUBS[key], L = a[lang === 'id' ? 'id_' : lang] || a.en;
+  showAgent(0, fromUser, key);
+  $('#pId').textContent = a.id; $('#pName').textContent = a.name; $('#pRole').textContent = L.role; $('#pDesc').textContent = L.desc;
+  $('#pTasks').innerHTML = L.tasks.map(x => `<li>${x}</li>`).join(''); $('#pName').classList.toggle('long', a.name.length > 8);
+  $('#pFace').src = 'img/agents/' + key + '.webp'; $('#pTeam').hidden = true;
+  $$('#chips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sub === key)));
+}
+function showAgent(idx, fromUser, sub){
+  if (sub == null && !fromUser && subSel && idx === 0){ showSub(subSel); return; }   // language change keeps the open card
+  selected = idx; subSel = sub || null; $('#pName').classList.remove('long');
   const L = T[lang];
   $('#pFace').src = 'img/agents/' + NODES[idx + 1].key + '.webp';
   $('#pTeam').hidden = NODES[idx + 1].key !== 'hermes';
@@ -1750,13 +1774,13 @@ function showAgent(idx, fromUser){
     $('#pRole').textContent = a.role; $('#pDesc').textContent = a.desc;
     $('#pTasks').innerHTML = a.tasks.map(x => `<li>${x}</li>`).join('');
   }
-  $$('#chips button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === idx)));
+  $$('#chips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.i != null && +b.dataset.i === idx)));
   if (fromUser && idx >= 0 && !reduceMotion && visible){ clearTimeout(cycleTimer); pulses = []; cycle(idx + 1); }
   if (!running) draw();
 }
 function renderChips(){
-  $('#chips').innerHTML = ['ATHENA', ...AGENT_NAMES].map((n, k) => `<button type="button" data-i="${k-1}" aria-pressed="${k-1 === selected}">${n}</button>`).join('');
-  $$('#chips button').forEach(b => b.addEventListener('click', () => showAgent(+b.dataset.i, true)));
+  $('#chips').innerHTML = ['ATHENA', ...AGENT_NAMES].map((n, k) => `<button type="button" data-i="${k-1}" aria-pressed="${k-1 === selected && !subSel}">${n}</button>` + (n === 'HERMES' ? Object.keys(SUBS).map(x => `<button type="button" class="sub" data-sub="${x}" aria-pressed="${x === subSel}">${SUBS[x].name}</button>`).join('') : '')).join('');
+  $$('#chips button').forEach(b => b.addEventListener('click', () => b.dataset.sub ? showSub(b.dataset.sub, true) : showAgent(+b.dataset.i, true)));
 }
 new IntersectionObserver(es => es.forEach(e => {
   visible = e.isIntersecting;
