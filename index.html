@@ -222,6 +222,14 @@ section.room{padding:calc(var(--space-16)*1.5) 0;position:relative}
 .legend i{display:inline-block;width:18px;height:1px;background:var(--brass);vertical-align:middle;margin-right:6px}
 .panel{background:var(--scrim-wood);border:1px solid rgba(180,154,112,.35);border-radius:var(--radius-md);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-2);min-height:520px}
 .panel .label{color:var(--brass)}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-4)}
+.panel-head>div{min-width:0;display:flex;flex-direction:column;gap:var(--space-2)}
+.agent-face{flex:none;width:116px;height:116px;border-radius:50%;object-fit:cover;border:1px solid var(--brass);box-shadow:0 0 0 4px rgba(180,154,112,.16),0 10px 24px rgba(20,16,12,.4)}
+.agent-team{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin:var(--space-2) 0}
+.agent-team[hidden]{display:none}
+.agent-team figure{margin:0;display:flex;align-items:center;gap:10px;color:var(--ivory);font-size:14px;line-height:20px}
+.agent-team img{width:44px;height:44px;border-radius:50%;border:1px solid rgba(180,154,112,.6)}
+@media(max-width:400px){.agent-face{width:92px;height:92px}}
 .panel h3{color:var(--ivory);font-size:40px;line-height:46px}
 .panel .role{color:var(--ivory);font-size:14px;line-height:22px;font-weight:500}
 .panel p{color:var(--greige);font-size:15px;line-height:25px;margin-top:var(--space-2)}
@@ -640,10 +648,19 @@ dialog::backdrop{background:rgba(30,28,26,.7)}
         <div class="legend" aria-hidden="true"><span><i></i><span data-i18n="const.legend">Delegation</span></span></div>
       </div>
       <aside class="panel" aria-live="polite">
-        <div class="label" id="pId">00</div>
-        <h3 id="pName">ATHENA</h3>
-        <div class="role" id="pRole"></div>
+        <div class="panel-head">
+          <div>
+            <div class="label" id="pId">00</div>
+            <h3 id="pName">ATHENA</h3>
+            <div class="role" id="pRole"></div>
+          </div>
+          <img class="agent-face" id="pFace" src="img/agents/athena.webp" alt="" width="116" height="116" loading="lazy" decoding="async">
+        </div>
         <p id="pDesc"></p>
+        <div class="agent-team" id="pTeam" hidden>
+          <figure><img src="img/agents/terpsichore.webp" alt="" width="44" height="44" loading="lazy"><figcaption>Terpsichore</figcaption></figure>
+          <figure><img src="img/agents/clio.webp" alt="" width="44" height="44" loading="lazy"><figcaption>Clio</figcaption></figure>
+        </div>
         <ul id="pTasks"></ul>
         <div class="activity" id="pAct"></div>
       </aside>
@@ -1569,16 +1586,16 @@ const CLOUDS=(()=>{const c=document.createElement('canvas');c.width=512;c.height
 function resize(){
   const r = cv.getBoundingClientRect(); DPR = Math.min(2, devicePixelRatio || 1);
   W = r.width; H = r.height; cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
-  cx.setTransform(DPR,0,0,DPR,0,0); layout(); if (!running) draw();
+  layout(); if (!running) draw();
 }
 const TILT = -.16;
-function orbitPt(frac, ang){ const c = {x:W/2, y:H*.53}, RX = Math.min(W*.47, H*1.15), rx = RX*frac, ry = rx*Math.min(.7, Math.max(.36, H/W*.6));
+function orbitPt(frac, ang){ const c = {x:W/2, y:H*.5}, RX = Math.min(W*(W < 500 ? .475 : .52), H*1.15), rx = RX*frac, ry = rx*Math.min(1.05, Math.max(.4, H/W*.86));
   const ex = Math.cos(ang)*rx, ey = Math.sin(ang)*ry;
   return {x:c.x + ex*Math.cos(TILT) - ey*Math.sin(TILT), y:c.y + ex*Math.sin(TILT) + ey*Math.cos(TILT), depth:Math.sin(ang)}; }
 function layout(){
-  const m = Math.min(W, H); N[0].x = W/2; N[0].y = H*.53; N[0].r = Math.max(30, m*.105); N[0].depth = 0;
+  const m = Math.min(W, H); N[0].x = W/2; N[0].y = H*.5; N[0].r = Math.max(32, m*.118); N[0].depth = 0;
   for (let i = 1; i < 7; i++){ const n = N[i], p = orbitPt(n.look.orbit, n.ang); n.x = p.x; n.y = p.y; n.depth = p.depth;
-    const base = Math.max(13, m*(n.key === 'fortuna' || n.key === 'hermes' ? .052 : .042)); n.r = base*(.86 + .18*(p.depth + 1)/2); }
+    const base = Math.max(13, m*(n.key === 'fortuna' || n.key === 'hermes' ? .062 : .052)); n.r = base*(.86 + .18*(p.depth + 1)/2); }
   EVA.x = Math.max(56, W*.1); EVA.y = Math.max(52, H*.12);
 }
 const rgba = (c,a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
@@ -1648,6 +1665,7 @@ function stars(t){const R=rng(77);for(let i=0;i<90;i++){const x=R()*W,y=R()*H,s=
 function draw(t){
   if (t == null) t = reduceMotion ? 0 : performance.now() - T0;
   const cur = selected + 1;                                   // 0 = Athena, 1..6 = agents
+  cx.setTransform(DPR,0,0,DPR,0,0);                           // set on every frame: a graphics reset clears it, which shrank the map into the corner
   cx.clearRect(0,0,W,H); stars(t);
   for (let i = 1; i < 7; i++){ const f = N[i].look.orbit; cx.strokeStyle = `rgba(242,235,221,${cur === i ? .32 : .13})`; cx.lineWidth = cur === i ? 1.2 : 1; cx.beginPath();
     for (let s = 0; s <= 96; s++){ const p = orbitPt(f, s/96*Math.PI*2); s ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y); } cx.stroke(); }
@@ -1720,6 +1738,8 @@ cv.addEventListener('click', e => { const i = hit(e); if (i != null) showAgent(i
 function showAgent(idx, fromUser){
   selected = idx;
   const L = T[lang];
+  $('#pFace').src = 'img/agents/' + NODES[idx + 1].key + '.webp';
+  $('#pTeam').hidden = NODES[idx + 1].key !== 'hermes';
   if (idx === -1){
     $('#pId').textContent = '00 · Claude API'; $('#pName').textContent = 'ATHENA';
     $('#pRole').textContent = L.athena.role; $('#pDesc').textContent = L.athena.desc;
@@ -1744,6 +1764,8 @@ new IntersectionObserver(es => es.forEach(e => {
   if (!visible){ running = false; clearTimeout(cycleTimer); pulses = []; }
 }), {threshold:.15}).observe($('#sky'));
 addEventListener('resize', resize);
+if ('ResizeObserver' in window) new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) resize(); }).observe($('#sky'));
+cv.addEventListener('contextrestored', resize);
 
 /* ───────── START ───────── */
 let saved = 'en';
